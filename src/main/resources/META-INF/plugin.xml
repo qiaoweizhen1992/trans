@@ -1,0 +1,57 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.qwz.trans</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Trans</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="support@yourcompany.com" url="https://www.yourcompany.com">資訊開發處</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                id="com.qwz.trans.MySettingsConfigurable"
+                displayName="翻譯設置" implementation="com.qwz.trans.MySettingsConfigurable"/>
+        <toolWindow
+                factoryClass="com.qwz.trans.MyToolWindowFactory"
+                id="翻譯"
+                anchor="right"/>
+
+
+    </extensions>
+    <actions>
+        <action id="internationalization" class="com.qwz.trans.Internationalization" text="國際化" description="國際化">
+            <add-to-group group-id="EditorPopupMenu" relative-to-action="EditSource"/>
+            <keyboard-shortcut first-keystroke="control alt t" keymap="$default"/>
+        </action>
+        <action id="ResetSetting" class="com.qwz.trans.ResetSetting" text="參數重置" description="參數重置">
+            <add-to-group group-id="EditorPopupMenu" relative-to-action="EditSource"/>
+        </action>
+        <action id="zhToEn" class="com.qwz.trans.First" text="漢譯英" description="漢譯英">
+            <add-to-group group-id="EditorPopupMenu"  relative-to-action="EditSource"/>
+            <keyboard-shortcut first-keystroke="control alt e" keymap="$default"/>
+        </action>
+        <action id="enToZh" class="com.qwz.trans.First" text="英譯漢" description="英譯漢">
+            <add-to-group group-id="EditorPopupMenu" relative-to-action="EditSource"/>
+            <keyboard-shortcut first-keystroke="control alt r" keymap="$default"/>
+        </action>
+        <action id="enToZh" class="com.qwz.trans.First" text="跳轉" description="跳轉">
+            <add-to-group group-id="EditorPopupMenu" relative-to-action="EditSource"/>
+            <keyboard-shortcut first-keystroke="control alt r" keymap="$default"/>
+        </action>
+        <action id="JumpAction" class="com.qwz.trans.JumpAction" text="跳轉" description="跳轉">
+            <add-to-group group-id="EditorPopupMenu" relative-to-action="EditSource"/>
+        </action>
+    </actions>
+</idea-plugin>
